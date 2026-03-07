@@ -1,0 +1,4 @@
+# file: /home/priyanshu/Documents/TrustAI/TrustChain_AI/src/shared/config.py
+# hypothesis_version: 6.151.9
+
+[0.15, 0.2, 0.4, 0.7, 0.95, 4096, 86400, 604800, 'AWS_ACCOUNT_ID', 'AWS_REGION', 'FRAUD_PATTERNS_TABLE', 'TRAINING_DATA_BUCKET', 'amazon.in', 'ap-south-1', 'bis', 'cosmetics', 'cross_platform', 'electronics', 'flipkart.com', 'food', 'fssai', 'govt_data_verifier', 'govt_verification', 'high', 'image_analysis', 'image_analyzer', 'indiamart.com', 'medium', 'meesho.com', 'ondc', 'pharmaceuticals', 'price_analysis', 'price_checker', 'score_aggregator', 'seller_analysis', 'seller_analyzer', 'text_analysis', 'text_analyzer', 'trademark', 'url_parser', 'web_scraper']

@@ -1,0 +1,4 @@
+# file: /home/priyanshu/Documents/TrustAI/TrustChain_AI/src/tools/url_parser.py
+# hypothesis_version: 6.151.9
+
+[200, 400, 500, '-', '/', '^[A-Z0-9]{10,}$', 'amazon.in', 'amzn.in', 'body', 'company/(\\d+)', 'dp', 'error_message', 'flipkart.com', 'gp', 'http://', 'https://', 'indiamart.com', 'is_valid', 'me', 'me=([A-Z0-9]+)', 'meesho.com', 'ondc', 'p', 'platform', 'proddetail', 'product', 'products', 'seller', 'seller=([A-Z0-9]+)', 'seller_id', 'statusCode', 'supplier_id', 'url']

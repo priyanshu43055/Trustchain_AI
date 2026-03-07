@@ -1,0 +1,143 @@
+digraph "TrustChain - AI Agent Architecture for Product Verification" {
+	graph [bgcolor=white fontcolor="#2D3436" fontname="Sans-Serif" fontsize=14 label="TrustChain - AI Agent Architecture for Product Verification" nodesep=0.8 pad=0.5 rankdir=TB ranksep=1.0 splines=ortho]
+	node [fixedsize=true fontcolor="#2D3436" fontname="Sans-Serif" fontsize=12 height=1.2 imagescale=true labelloc=b shape=box style=rounded width=1.2]
+	edge [color="#7B8894" fontsize=10]
+	subgraph "cluster_Client Layer" {
+		graph [bgcolor="#E5F5FD" fontname="Sans-Serif" fontsize=12 label="Client Layer" labeljust=l pencolor="#AEB6BE" rankdir=LR shape=box style=rounded]
+		e907e3848b5f42d9bd84d014b91792ce [label=Users height=1.9 image="/home/priyanshu/.local/lib/python3.10/site-packages/resources/onprem/client/users.png" shape=none]
+		b0c94dd30bef47368058f3ed86255218 [label="Web UI
+(React)" height=2.3 image="/home/priyanshu/.local/lib/python3.10/site-packages/resources/onprem/client/client.png" shape=none]
+		"85a636033d324f56b94f1732fb5fa49b" [label="Mobile Apps" height=1.9 image="/home/priyanshu/.local/lib/python3.10/site-packages/resources/onprem/client/client.png" shape=none]
+		"71a68eed67dd4cba910ec4774452743f" [label="ONDC
+Integration" height=2.3 image="/home/priyanshu/.local/lib/python3.10/site-packages/resources/onprem/client/client.png" shape=none]
+	}
+	"647eff815fd04cc0b3295851b3f7cf6f" [label="CloudFront
+CDN" height=2.3 image="/home/priyanshu/.local/lib/python3.10/site-packages/resources/aws/network/cloudfront.png" shape=none]
+	d1444b7be539455899b84cb14b0e710c [label="API Gateway
+/api/v1/verify
+Auth & Rate Limit" height=2.7 image="/home/priyanshu/.local/lib/python3.10/site-packages/resources/aws/network/api-gateway.png" shape=none]
+	subgraph "cluster_AI Agent Orchestration" {
+		graph [bgcolor="#E5F5FD" fontname="Sans-Serif" fontsize=12 label="AI Agent Orchestration" labeljust=l pencolor="#AEB6BE" rankdir=LR shape=box style=rounded]
+		"929417a76e5149558e576fcc560b0ab2" [label="Agent Orchestrator
+Lambda" height=2.3 image="/home/priyanshu/.local/lib/python3.10/site-packages/resources/aws/compute/lambda.png" shape=none]
+		"67b99c75690c4ffd912a8fa08731d906" [label="Amazon Bedrock
+Claude 3 Sonnet
+Planning & Reasoning" height=2.7 image="/home/priyanshu/.local/lib/python3.10/site-packages/resources/aws/ml/sagemaker-model.png" shape=none]
+	}
+	subgraph "cluster_Verification Tools (Lambda Functions)" {
+		graph [bgcolor="#E5F5FD" fontname="Sans-Serif" fontsize=12 label="Verification Tools (Lambda Functions)" labeljust=l pencolor="#AEB6BE" rankdir=LR shape=box style=rounded]
+		subgraph "cluster_Data Collection" {
+			graph [bgcolor="#EBF3E7" fontname="Sans-Serif" fontsize=12 label="Data Collection" labeljust=l pencolor="#AEB6BE" rankdir=LR shape=box style=rounded]
+			"3d2ebd096cb14379905d17bc789f2e86" [label="URL Parser" height=1.9 image="/home/priyanshu/.local/lib/python3.10/site-packages/resources/aws/compute/lambda.png" shape=none]
+			"718ea4a4b1ca4da0867e78bf606fcf39" [label="Web Scraper" height=1.9 image="/home/priyanshu/.local/lib/python3.10/site-packages/resources/aws/compute/lambda.png" shape=none]
+		}
+		subgraph "cluster_AI Analysis" {
+			graph [bgcolor="#EBF3E7" fontname="Sans-Serif" fontsize=12 label="AI Analysis" labeljust=l pencolor="#AEB6BE" rankdir=LR shape=box style=rounded]
+			"3dfe86e5211e49189e8cb73ef15a469e" [label="Image
+Analyzer" height=2.3 image="/home/priyanshu/.local/lib/python3.10/site-packages/resources/aws/compute/lambda.png" shape=none]
+			"0b1d52838d9d4b3bbe7cc49dab34208e" [label="Text
+Analyzer" height=2.3 image="/home/priyanshu/.local/lib/python3.10/site-packages/resources/aws/compute/lambda.png" shape=none]
+			e963547b9a944875ba7b0cc8908a31aa [label="Price
+Anomaly" height=2.3 image="/home/priyanshu/.local/lib/python3.10/site-packages/resources/aws/compute/lambda.png" shape=none]
+		}
+		subgraph cluster_Verification {
+			graph [bgcolor="#EBF3E7" fontname="Sans-Serif" fontsize=12 label=Verification labeljust=l pencolor="#AEB6BE" rankdir=LR shape=box style=rounded]
+			"4b8bd7ac7a5f493da51e4b77154a703e" [label="Cross-Platform
+Search" height=2.3 image="/home/priyanshu/.local/lib/python3.10/site-packages/resources/aws/compute/lambda.png" shape=none]
+			"4e08f83153ff4d2fa6c412aef324605e" [label="Govt Data
+Verifier" height=2.3 image="/home/priyanshu/.local/lib/python3.10/site-packages/resources/aws/compute/lambda.png" shape=none]
+			"833312350c07430baf4e428fc7dcf153" [label="Seller
+Reputation" height=2.3 image="/home/priyanshu/.local/lib/python3.10/site-packages/resources/aws/compute/lambda.png" shape=none]
+		}
+		"070bdaf9cf064410872e846fe6a775f8" [label="Score
+Aggregator" height=2.3 image="/home/priyanshu/.local/lib/python3.10/site-packages/resources/aws/compute/lambda.png" shape=none]
+	}
+	subgraph "cluster_AWS AI/ML Services" {
+		graph [bgcolor="#E5F5FD" fontname="Sans-Serif" fontsize=12 label="AWS AI/ML Services" labeljust=l pencolor="#AEB6BE" rankdir=LR shape=box style=rounded]
+		d43a331a70f6443ea13dc347a5c314fc [label="Rekognition
+Image Analysis" height=2.3 image="/home/priyanshu/.local/lib/python3.10/site-packages/resources/aws/ml/rekognition.png" shape=none]
+		c968f599798c40fb870c2168d81a9034 [label="Comprehend
+Text Analysis" height=2.3 image="/home/priyanshu/.local/lib/python3.10/site-packages/resources/aws/ml/comprehend.png" shape=none]
+		e794d31c65644b488fc843be2284a8bd [label="SageMaker
+Anomaly Detection" height=2.3 image="/home/priyanshu/.local/lib/python3.10/site-packages/resources/aws/ml/sagemaker.png" shape=none]
+	}
+	subgraph "cluster_Data Storage" {
+		graph [bgcolor="#E5F5FD" fontname="Sans-Serif" fontsize=12 label="Data Storage" labeljust=l pencolor="#AEB6BE" rankdir=LR shape=box style=rounded]
+		subgraph "cluster_DynamoDB Tables" {
+			graph [bgcolor="#EBF3E7" fontname="Sans-Serif" fontsize=12 label="DynamoDB Tables" labeljust=l pencolor="#AEB6BE" rankdir=LR shape=box style=rounded]
+			"9014756d674a43a7a29aeef24c58acde" [label=verification_results height=1.9 image="/home/priyanshu/.local/lib/python3.10/site-packages/resources/aws/database/dynamodb.png" shape=none]
+			"29199eab61f24f71b5493e792c66a6b9" [label=seller_database height=1.9 image="/home/priyanshu/.local/lib/python3.10/site-packages/resources/aws/database/dynamodb.png" shape=none]
+			"015f84d09a824ce58b2a53b83500ebaa" [label=product_database height=1.9 image="/home/priyanshu/.local/lib/python3.10/site-packages/resources/aws/database/dynamodb.png" shape=none]
+			fea456b3b1254f419377653aae6de0b2 [label=fraud_patterns height=1.9 image="/home/priyanshu/.local/lib/python3.10/site-packages/resources/aws/database/dynamodb.png" shape=none]
+		}
+		subgraph "cluster_S3 Buckets" {
+			graph [bgcolor="#EBF3E7" fontname="Sans-Serif" fontsize=12 label="S3 Buckets" labeljust=l pencolor="#AEB6BE" rankdir=LR shape=box style=rounded]
+			"4a4a0d25f1b344628380dfcf00234193" [label="product-images" height=1.9 image="/home/priyanshu/.local/lib/python3.10/site-packages/resources/aws/storage/simple-storage-service-s3.png" shape=none]
+			"37a201403ca747dd80ab2fd7d4b6091a" [label="training-data" height=1.9 image="/home/priyanshu/.local/lib/python3.10/site-packages/resources/aws/storage/simple-storage-service-s3.png" shape=none]
+			"3faeaa9bfcbd40e8a1087633fc7d8867" [label="web-ui" height=1.9 image="/home/priyanshu/.local/lib/python3.10/site-packages/resources/aws/storage/simple-storage-service-s3.png" shape=none]
+		}
+	}
+	subgraph "cluster_Monitoring & Security" {
+		graph [bgcolor="#E5F5FD" fontname="Sans-Serif" fontsize=12 label="Monitoring & Security" labeljust=l pencolor="#AEB6BE" rankdir=LR shape=box style=rounded]
+		"1173bd09736148a3bf29038903acc7b8" [label="CloudWatch
+Logs & Metrics" height=2.3 image="/home/priyanshu/.local/lib/python3.10/site-packages/resources/aws/management/cloudwatch.png" shape=none]
+		"269c0c4c861e45989fb7f5550103f9c8" [label="IAM
+Roles" height=2.3 image="/home/priyanshu/.local/lib/python3.10/site-packages/resources/aws/security/identity-and-access-management-iam.png" shape=none]
+		"31f6e7b233d54431bb057f89ce1b6fcd" [label="Secrets Manager
+API Keys" height=2.3 image="/home/priyanshu/.local/lib/python3.10/site-packages/resources/aws/security/secrets-manager.png" shape=none]
+	}
+	subgraph "cluster_External Integrations" {
+		graph [bgcolor="#E5F5FD" fontname="Sans-Serif" fontsize=12 label="External Integrations" labeljust=l pencolor="#AEB6BE" rankdir=LR shape=box style=rounded]
+		e7c2e43cfede418698d254ad5a02db74 [label="E-commerce
+Platforms" height=2.3 image="/home/priyanshu/.local/lib/python3.10/site-packages/resources/onprem/compute/server.png" shape=none]
+		"152a1bb7eeb24f2ba37da046f400d0c9" [label="Government
+APIs" height=2.3 image="/home/priyanshu/.local/lib/python3.10/site-packages/resources/onprem/compute/server.png" shape=none]
+		"1cad2a4bb90b4ca992d89554382f68fe" [label="Price
+APIs" height=2.3 image="/home/priyanshu/.local/lib/python3.10/site-packages/resources/onprem/compute/server.png" shape=none]
+	}
+	e907e3848b5f42d9bd84d014b91792ce -> b0c94dd30bef47368058f3ed86255218 [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	b0c94dd30bef47368058f3ed86255218 -> "647eff815fd04cc0b3295851b3f7cf6f" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"647eff815fd04cc0b3295851b3f7cf6f" -> d1444b7be539455899b84cb14b0e710c [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	e907e3848b5f42d9bd84d014b91792ce -> "85a636033d324f56b94f1732fb5fa49b" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"85a636033d324f56b94f1732fb5fa49b" -> d1444b7be539455899b84cb14b0e710c [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	e907e3848b5f42d9bd84d014b91792ce -> "71a68eed67dd4cba910ec4774452743f" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"71a68eed67dd4cba910ec4774452743f" -> d1444b7be539455899b84cb14b0e710c [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	d1444b7be539455899b84cb14b0e710c -> "929417a76e5149558e576fcc560b0ab2" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"929417a76e5149558e576fcc560b0ab2" -> "67b99c75690c4ffd912a8fa08731d906" [label=plan dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"67b99c75690c4ffd912a8fa08731d906" -> "929417a76e5149558e576fcc560b0ab2" [label=tools dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"929417a76e5149558e576fcc560b0ab2" -> "3d2ebd096cb14379905d17bc789f2e86" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"929417a76e5149558e576fcc560b0ab2" -> "718ea4a4b1ca4da0867e78bf606fcf39" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"929417a76e5149558e576fcc560b0ab2" -> "3dfe86e5211e49189e8cb73ef15a469e" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"929417a76e5149558e576fcc560b0ab2" -> "0b1d52838d9d4b3bbe7cc49dab34208e" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"929417a76e5149558e576fcc560b0ab2" -> e963547b9a944875ba7b0cc8908a31aa [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"929417a76e5149558e576fcc560b0ab2" -> "4b8bd7ac7a5f493da51e4b77154a703e" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"929417a76e5149558e576fcc560b0ab2" -> "4e08f83153ff4d2fa6c412aef324605e" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"929417a76e5149558e576fcc560b0ab2" -> "833312350c07430baf4e428fc7dcf153" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"3dfe86e5211e49189e8cb73ef15a469e" -> d43a331a70f6443ea13dc347a5c314fc [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"0b1d52838d9d4b3bbe7cc49dab34208e" -> c968f599798c40fb870c2168d81a9034 [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	e963547b9a944875ba7b0cc8908a31aa -> e794d31c65644b488fc843be2284a8bd [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"833312350c07430baf4e428fc7dcf153" -> e794d31c65644b488fc843be2284a8bd [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"3dfe86e5211e49189e8cb73ef15a469e" -> "070bdaf9cf064410872e846fe6a775f8" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"0b1d52838d9d4b3bbe7cc49dab34208e" -> "070bdaf9cf064410872e846fe6a775f8" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	e963547b9a944875ba7b0cc8908a31aa -> "070bdaf9cf064410872e846fe6a775f8" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"4b8bd7ac7a5f493da51e4b77154a703e" -> "070bdaf9cf064410872e846fe6a775f8" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"4e08f83153ff4d2fa6c412aef324605e" -> "070bdaf9cf064410872e846fe6a775f8" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"833312350c07430baf4e428fc7dcf153" -> "070bdaf9cf064410872e846fe6a775f8" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"070bdaf9cf064410872e846fe6a775f8" -> "929417a76e5149558e576fcc560b0ab2" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"929417a76e5149558e576fcc560b0ab2" -> "9014756d674a43a7a29aeef24c58acde" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"718ea4a4b1ca4da0867e78bf606fcf39" -> "4a4a0d25f1b344628380dfcf00234193" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"3dfe86e5211e49189e8cb73ef15a469e" -> "4a4a0d25f1b344628380dfcf00234193" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	e963547b9a944875ba7b0cc8908a31aa -> "015f84d09a824ce58b2a53b83500ebaa" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"833312350c07430baf4e428fc7dcf153" -> "29199eab61f24f71b5493e792c66a6b9" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"4e08f83153ff4d2fa6c412aef324605e" -> fea456b3b1254f419377653aae6de0b2 [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	e794d31c65644b488fc843be2284a8bd -> "37a201403ca747dd80ab2fd7d4b6091a" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"718ea4a4b1ca4da0867e78bf606fcf39" -> e7c2e43cfede418698d254ad5a02db74 [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"4e08f83153ff4d2fa6c412aef324605e" -> "152a1bb7eeb24f2ba37da046f400d0c9" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	e963547b9a944875ba7b0cc8908a31aa -> "1cad2a4bb90b4ca992d89554382f68fe" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"4b8bd7ac7a5f493da51e4b77154a703e" -> e7c2e43cfede418698d254ad5a02db74 [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"929417a76e5149558e576fcc560b0ab2" -> "1173bd09736148a3bf29038903acc7b8" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	d1444b7be539455899b84cb14b0e710c -> "1173bd09736148a3bf29038903acc7b8" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	d1444b7be539455899b84cb14b0e710c -> "269c0c4c861e45989fb7f5550103f9c8" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"929417a76e5149558e576fcc560b0ab2" -> "31f6e7b233d54431bb057f89ce1b6fcd" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+	"647eff815fd04cc0b3295851b3f7cf6f" -> "3faeaa9bfcbd40e8a1087633fc7d8867" [dir=forward fontcolor="#2D3436" fontname="Sans-Serif" fontsize=13]
+}

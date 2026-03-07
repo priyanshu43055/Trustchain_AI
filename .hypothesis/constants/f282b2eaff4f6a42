@@ -1,0 +1,4 @@
+# file: /home/priyanshu/Documents/TrustAI/TrustChain_AI/src/tools/score_aggregator.py
+# hypothesis_version: 6.151.9
+
+[0.0, 50.0, 100, 200, 'body', 'confidence', 'cross_platform', 'cross_platform_score', 'govt_score', 'govt_verification', 'image_analysis', 'image_score', 'price_analysis', 'price_score', 'product_score', 'seller_score', 'statusCode', 'text_analysis', 'text_score', 'weights_used']

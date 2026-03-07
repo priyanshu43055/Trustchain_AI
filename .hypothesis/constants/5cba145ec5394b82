@@ -1,0 +1,4 @@
+# file: /home/priyanshu/Documents/TrustAI/TrustChain_AI/src/shared/models.py
+# hypothesis_version: 6.151.9
+
+['INR', 'amazon_india', 'category', 'error_message', 'flipkart', 'indiamart', 'is_valid', 'meesho', 'ondc', 'platform', 'product_id', 'raw_url', 'seller_id', 'unknown']
